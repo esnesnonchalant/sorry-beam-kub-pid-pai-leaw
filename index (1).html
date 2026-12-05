@@ -1,0 +1,267 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>ขอโทษนะ บีม</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>
+/* Layout: one calm column, a cat peeking over the apology, then reasons, promises, countdown, and the final ask. */
+:root {
+  --bg: #f6f1fb;
+  --surface: #ffffff;
+  --fg: #2a1f3d;
+  --muted: #6b5d82;
+  --accent: #7c4dcc;
+  --accent-ink: #ffffff;
+  --soft: #e9dcfa;
+  --line: #d9c9ef;
+  --font-display: "Mali", "Noto Sans Thai", "Tahoma", sans-serif;
+  --font-body: "Noto Sans Thai", "Tahoma", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1428; --surface: #2a1e3d; --fg: #f1e9fb; --muted: #b9a8d4;
+    --accent: #b794f6; --accent-ink: #1c1428; --soft: #3a2a55; --line: #473566;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1428; --surface: #2a1e3d; --fg: #f1e9fb; --muted: #b9a8d4;
+  --accent: #b794f6; --accent-ink: #1c1428; --soft: #3a2a55; --line: #473566;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 16px/1.7 var(--font-body);
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+h1 { font-size: clamp(2rem, 8vw, 2.9rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+/* hero */
+.hero { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.cat { width: 132px; height: auto; color: var(--accent); }
+.cat .blink { transform-origin: center; animation: blink 5s infinite; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.letter { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.sign { font-family: var(--font-display); font-weight: 700; color: var(--accent); }
+
+/* reasons */
+.section { display: flex; flex-direction: column; gap: 16px; }
+.reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.reason { all: unset; box-sizing: border-box; cursor: pointer; background: var(--soft); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.reason:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.reason b { font-family: var(--font-display); font-size: 1.1rem; display: flex; justify-content: space-between; gap: 8px; }
+.reason b::after { content: "+"; color: var(--accent); transition: transform .2s; }
+.reason[aria-expanded="true"] b::after { transform: rotate(45deg); }
+.reason span { color: var(--muted); font-size: .95rem; }
+.reason span[hidden] { display: none; }
+
+/* promises */
+.promises { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.promises li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.promises svg { flex: none; width: 22px; height: 22px; margin-top: 3px; color: var(--accent); }
+
+/* countdown */
+.count { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.clock div { background: var(--soft); border-radius: 12px; padding: 10px 4px; min-width: 0; }
+.clock strong { display: block; font: 700 clamp(1.4rem, 7vw, 2rem)/1.2 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); }
+.clock small { color: var(--muted); font-size: .8rem; }
+
+/* final ask */
+.ask { text-align: center; align-items: center; }
+.choices { position: relative; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 14px 0; min-height: 150px; align-content: center; }
+.btn { font: 700 1.05rem var(--font-display); border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer; transition: transform .25s ease; }
+.yes { background: var(--accent); color: var(--accent-ink); }
+.no { background: var(--soft); color: var(--fg); }
+.thanks { background: var(--surface); border: 2px solid var(--accent); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.thanks .cat { width: 96px; }
+.thanks[hidden] { display: none; }
+.heart { position: fixed; bottom: -30px; width: 22px; height: 22px; color: var(--accent); pointer-events: none; animation: rise 2.6s ease-out forwards; z-index: 20; }
+@keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+.tear { animation: drip 2.2s ease-in infinite; }
+.tear2 { animation-delay: 1.1s; }
+@keyframes drip { 0% { transform: translateY(-4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.pop { animation: pop .7s ease-out; }
+@keyframes pop { 0% { transform: translateY(50px) scale(.6); opacity: 0; } 60% { transform: translateY(-18px) scale(1.1); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tear, .pop { animation: none; } .cat .blink { animation: none; } .heart { display: none; } .btn { transition: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cat" viewBox="0 0 120 110">
+    <path d="M18 44 L22 8 L50 26 Z M102 44 L98 8 L70 26 Z" fill="currentColor"/>
+    <ellipse cx="60" cy="64" rx="46" ry="40" fill="currentColor"/>
+    <path d="M25 22 L33 34 L22 36 Z M95 22 L87 34 L98 36 Z" fill="var(--surface)" opacity=".7"/>
+    <g class="blink"><ellipse cx="42" cy="60" rx="6" ry="8" fill="var(--bg)"/><ellipse cx="78" cy="60" rx="6" ry="8" fill="var(--bg)"/>
+    <circle cx="43" cy="62" r="3" fill="var(--fg)"/><circle cx="79" cy="62" r="3" fill="var(--fg)"/></g>
+    <path d="M55 74 L65 74 L60 80 Z" fill="var(--bg)"/>
+    <path d="M60 80 Q55 88 49 84 M60 80 Q65 88 71 84" stroke="var(--bg)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M30 76 L10 72 M30 82 L10 86 M90 76 L110 72 M90 82 L110 86" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cat-sad" viewBox="0 0 120 110">
+    <path d="M16 52 L8 22 L44 30 Z M104 52 L112 22 L76 30 Z" fill="currentColor"/>
+    <ellipse cx="60" cy="64" rx="46" ry="40" fill="currentColor"/>
+    <ellipse cx="42" cy="63" rx="7" ry="9" fill="var(--bg)"/><ellipse cx="78" cy="63" rx="7" ry="9" fill="var(--bg)"/>
+    <circle cx="42" cy="66" r="4.500" fill="var(--fg)"/><circle cx="78" cy="66" r="4.500" fill="var(--fg)"/>
+    <circle cx="40" cy="63" r="2" fill="var(--bg)"/><circle cx="76" cy="63" r="2" fill="var(--bg)"/>
+    <path d="M31 53 L51 46 M89 53 L69 46" stroke="var(--bg)" stroke-width="2.500" stroke-linecap="round"/>
+    <path class="tear" d="M36 76 Q32 84 36 88 Q40 84 36 76 Z" fill="#8ecbff"/>
+    <path class="tear tear2" d="M84 76 Q80 84 84 88 Q88 84 84 76 Z" fill="#8ecbff"/>
+    <path d="M55 76 L65 76 L60 81 Z" fill="var(--bg)"/>
+    <path d="M50 92 Q60 82 70 92" stroke="var(--bg)" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+    <path d="M30 80 L10 86 M30 86 L12 96 M90 80 L110 86 M90 86 L108 96" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cat-happy" viewBox="0 0 120 110">
+    <path d="M18 44 L22 6 L50 26 Z M102 44 L98 6 L70 26 Z" fill="currentColor"/>
+    <ellipse cx="60" cy="64" rx="46" ry="40" fill="currentColor"/>
+    <path d="M25 22 L33 34 L22 36 Z M95 22 L87 34 L98 36 Z" fill="var(--surface)" opacity=".7"/>
+    <path d="M35 64 Q42 52 49 64 M71 64 Q78 52 85 64" stroke="var(--bg)" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+    <circle cx="28" cy="76" r="6" fill="#ff9ec7" opacity=".6"/><circle cx="92" cy="76" r="6" fill="#ff9ec7" opacity=".6"/>
+    <path d="M55 72 L65 72 L60 78 Z" fill="var(--bg)"/>
+    <path d="M48 80 Q60 98 72 80 Z" fill="var(--bg)"/>
+    <path d="M30 76 L10 70 M30 82 L10 84 M90 76 L110 70 M90 82 L110 84" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.6-8-11.2C4 6.6 6.3 5 8.5 5c1.5 0 2.7.8 3.5 2 .8-1.2 2-2 3.5-2C17.7 5 20 6.600 20 9.800 20 15.400 12 21 12 21z" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.500l3.500 3.500L17 9" stroke="var(--bg)" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <svg class="cat" role="img" aria-label="แมวสีม่วงกำลังเสียใจ น้ำตาคลอ"><use href="#cat-sad"/></svg>
+    <h1>ขอโทษนะ บีม</h1>
+    <div class="letter">
+      <p>ขอโทษที่หายไประหว่างที่เรากำลังเคลียร์กัน ไนท์เผลอหลับไปตอนที่บีมอยากให้อยู่ตรงนั้น และเป็นช่วงที่บีมต้องการให้ไนท์ตั้งใจฟังที่สุด</p>
+      <p>ไนท์ผิดไปแล้วจริงๆ ยกโทษให้ไนท์หน่อยนะ</p>
+      <p class="muted">ถ้าบีมยังไม่พร้อมคุย ไนท์รอได้ ไม่ได้ "แมว" องอยู่เฉยๆ แต่ตั้งใจรอจริงๆ</p>
+      <p class="sign">ไนท์</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="why">
+    <h2 id="why">เหตุผลที่ไนท์ชอบบีม</h2>
+    <p class="muted">จิ้มเปิดดูได้ทีละใบเลย</p>
+    <div class="reasons">
+      <button class="reason" aria-expanded="false"><b>น่ารัก</b><span hidden>น่ารักแบบที่ไนท์ยิ้มได้ทุกครั้งที่เห็นชื่อบีมเด้งขึ้นมา ต่อให้อยู่คนละที่ก็ตาม</span></button>
+      <button class="reason" aria-expanded="false"><b>มีเหตุมีผล</b><span hidden>ตอนทะเลาะกัน บีมยังจัดการความรู้สึกตัวเองและคุยด้วยเหตุผลได้ ไนท์เรียนรู้จากบีมเยอะมาก</span></button>
+      <button class="reason" aria-expanded="false"><b>ใจดี</b><span hidden>บีมใจดีกับไนท์เสมอ แม้ในวันที่ไนท์ทำให้เสียใจ</span></button>
+      <button class="reason" aria-expanded="false"><b>เป็นกำลังใจให้เสมอ</b><span hidden>ทุกเวลาที่ไนท์ต้องการ บีมอยู่ตรงนั้นเสมอ ไนท์อยากเป็นแบบนั้นให้บีมบ้าง</span></button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="promise">
+    <h2 id="promise">สิ่งที่ไนท์ตั้งใจจะทำให้ได้</h2>
+    <ul class="promises">
+      <li><svg aria-hidden="true"><use href="#check"/></svg><span>จะไม่โกหก</span></li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg><span>จะทำตัวน่ารัก</span></li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg><span>จะยอมบีม</span></li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg><span>จะพิสูจน์ผ่านการกระทำมากกว่าคำพูด ไม่ใช่แค่พิมพ์ว่าขอโทษ</span></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="meet">
+    <h2 id="meet">ไนท์อยากไป countdown กับบีม</h2>
+    <div class="count">
+      <p>ปีนี้ไนท์อยากนับถอยหลังปีใหม่ไปด้วยกัน และอยากฉลองวันเกิดบีมด้วยกัน ถึงจะอยู่คนละที่ ก็อยากให้เป็นช่วงเวลาของเราสองคน</p>
+      <div class="clock" role="timer" aria-label="เวลาที่เหลือก่อนปีใหม่">
+        <div><strong id="d">--</strong><small>วัน</small></div>
+        <div><strong id="h">--</strong><small>ชั่วโมง</small></div>
+        <div><strong id="m">--</strong><small>นาที</small></div>
+        <div><strong id="s">--</strong><small>วินาที</small></div>
+      </div>
+      <p class="muted">นับถึงเที่ยงคืนวันที่ 31 ธันวาคม เวลาไทย</p>
+    </div>
+  </section>
+
+  <section class="section ask" aria-labelledby="ask">
+    <h2 id="ask">ยกโทษให้ไนท์นะ Hakuna Matata ไม่มีปัญหา ถ้าบีมใจอ่อน</h2>
+    <div class="choices" id="choices">
+      <button class="btn yes" id="yes">ยกโทษให้นะ</button>
+      <button class="btn no" id="no">ไม่ยกโทษ</button>
+    </div>
+    <div class="thanks" id="thanks" hidden>
+      <svg class="cat" id="thanksCat" role="img" aria-label="แมวที่เสียใจแล้วกลายเป็นดีใจ"><use id="thanksUse" href="#cat-sad"/></svg>
+      <h2>ขอบคุณนะบีม</h2>
+      <p>Let it go นะ เรื่องเมื่อวาน ไนท์จะพิสูจน์ด้วยการกระทำ ไม่ใช่แค่คำพูด และจะดูแลบีมให้ดีขึ้นทุกวัน</p>
+      <p class="sign">รักบีมนะ จากไนท์</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// reasons toggle
+document.querySelectorAll('.reason').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    b.querySelector('span').hidden = open;
+  });
+});
+
+// countdown to 2027-01-01 00:00 Thailand time
+var target = new Date('2027-01-01T00:00:00+07:00').getTime();
+function pad(n) { return String(n).padStart(2, '0'); }
+function tick() {
+  var t = Math.max(0, target - Date.now());
+  document.getElementById('d').textContent = Math.floor(t / 864e5);
+  document.getElementById('h').textContent = pad(Math.floor(t % 864e5 / 36e5));
+  document.getElementById('m').textContent = pad(Math.floor(t % 36e5 / 6e4));
+  document.getElementById('s').textContent = pad(Math.floor(t % 6e4 / 1e3));
+}
+tick(); setInterval(tick, 1000);
+
+// the dodging button
+var no = document.getElementById('no'), yes = document.getElementById('yes');
+var box = document.getElementById('choices'), thanks = document.getElementById('thanks');
+var dodges = 0, tx = 0, ty = 0;
+var labels = ['ไม่ยกโทษ', 'ลองอีกที', 'จับไม่ได้หรอก', 'เมี๊ยวว ช้าไป', 'ก็ได้ ยกโทษก็ได้'];
+function dodge() {
+  if (dodges >= 4) return;
+  dodges++;
+  no.textContent = labels[dodges];
+  var b = box.getBoundingClientRect(), r = no.getBoundingClientRect();
+  var baseL = r.left - tx, baseT = r.top - ty;
+  var minX = b.left - baseL, maxX = b.right - baseL - r.width;
+  var minY = b.top - baseT, maxY = b.bottom - baseT - r.height;
+  tx = minX + Math.random() * (maxX - minX);
+  ty = minY + Math.random() * (maxY - minY);
+  if (dodges >= 4) { tx = 0; ty = 0; }
+  no.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+}
+no.addEventListener('pointerenter', dodge);
+no.addEventListener('pointerdown', function (e) { if (dodges < 4) { e.preventDefault(); dodge(); } });
+
+function forgive() {
+  yes.disabled = true; no.disabled = true;
+  box.hidden = true; thanks.hidden = false;
+  var tc = document.getElementById('thanksCat'), tu = document.getElementById('thanksUse');
+  tc.classList.add('pop');
+  setTimeout(function () {
+    tu.setAttribute('href', '#cat-happy');
+    tc.classList.remove('pop'); void tc.getBoundingClientRect(); tc.classList.add('pop');
+  }, 1000);
+  thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  for (var i = 0; i < 24; i++) {
+    (function (i) {
+      setTimeout(function () {
+        var h = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        h.setAttribute('class', 'heart');
+        h.style.left = (Math.random() * 96) + 'vw';
+        h.style.opacity = String(0.5 + Math.random() * 0.5);
+        h.innerHTML = '<use href="#heart"/>';
+        document.body.appendChild(h);
+        setTimeout(function () { h.remove(); }, 2800);
+      }, i * 110);
+    })(i);
+  }
+}
+yes.addEventListener('click', forgive);
+no.addEventListener('click', function () { if (dodges >= 4) forgive(); });
+</script>
+
+</body></html>
